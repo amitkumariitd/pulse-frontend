@@ -84,6 +84,20 @@ All API errors follow this structure (from `contracts/schemas/common.md`):
 - Propagate tracing headers consistently
 - Include context in error reporting
 
+### Analytics (`contracts/standards/analytics/`)
+- Use provider-agnostic `IAnalyticsService` interface
+- All events MUST include tracing context (`trace_id`, `request_id`, `session_id`)
+- Track user behavior: `order_placed`, `button_click`, `form_submit`, etc.
+- Correlate analytics events with API calls via `trace_id`
+- Implementation: `src/services/analytics/`
+
+### User Actions (`contracts/standards/user-actions/`)
+- Pass UI action context to backend via HTTP headers
+- Headers: `X-User-Action`, `X-User-Component`, `X-User-Page`, `X-User-Metadata`
+- Standard actions: `place_order`, `retry_order`, `cancel_order`, etc.
+- Enables backend to log which UI action triggered the request
+- Implementation: `src/hooks/useActionContext.ts`
+
 ## Frontend Development Guidelines
 
 ### Component Structure
@@ -150,8 +164,19 @@ After implementation, verify with:
 
 ### Standards
 - **Tracing**: `contracts/standards/tracing/README.md`
+- **Analytics**: `contracts/standards/analytics/README.md`
+- **User Actions**: `contracts/standards/user-actions/README.md`
 - **Logging**: `contracts/standards/logging/README.md`
 - **Testing**: `contracts/standards/testing/README.md`
 - **Configuration**: `contracts/standards/config/README.md`
 - **Context**: `contracts/standards/context/README.md`
+
+### Frontend Implementation
+- **TypeScript Types**: `src/types/contracts/` - TypeScript implementation of standards
+  - `tracing.ts` - Implements `contracts/standards/tracing/README.md`
+  - `analytics.ts` - Implements `contracts/standards/analytics/README.md`
+  - `user-actions.ts` - Implements `contracts/standards/user-actions/README.md`
+- **Analytics Service**: `src/services/analytics/` - Pluggable analytics providers
+- **Tracing Context**: `src/utils/tracingContext.ts` - Distributed tracing manager
+- **Documentation**: `docs/FRONTEND_TRACING_AND_ANALYTICS.md` - Complete guide
 

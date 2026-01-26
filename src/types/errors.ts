@@ -1,12 +1,16 @@
 /**
- * Error types from contracts/schemas/common.md
+ * Error types and utilities
+ *
+ * @see contracts/schemas/common.md - API error format
+ * @see contracts/standards/tracing/README.md - Tracing standard
  */
 
 import { ErrorCode } from './enums';
 
 /**
  * API error response format
- * From contracts/schemas/common.md
+ *
+ * @see contracts/schemas/common.md
  */
 export interface ApiError {
   error: {
@@ -20,15 +24,12 @@ export interface ApiError {
 }
 
 /**
- * Tracing headers from response
- * From contracts/standards/tracing/README.md
+ * Re-export tracing types from contracts
+ *
+ * @see src/types/contracts/tracing.ts
+ * @see contracts/standards/tracing/README.md
  */
-export interface TracingHeaders {
-  /** Request identifier */
-  request_id?: string;
-  /** Trace identifier */
-  trace_id?: string;
-}
+export type { TracingHeaders, TracingContext } from './contracts';
 
 /**
  * User-friendly error messages for each error code

@@ -5,7 +5,7 @@ import { AxiosError } from 'axios';
 import { OrderForm } from './components/OrderForm/OrderForm';
 import { SuccessMessage } from './components/SuccessMessage/SuccessMessage';
 import { ErrorDisplay } from './components/ErrorDisplay/ErrorDisplay';
-import { mockCreateOrder } from './api/mock/orders';
+import { ordersApi } from './api/services/orders';
 import type { CreateOrderRequest, CreateOrderResponse } from './types/api';
 import type { ApiError, TracingHeaders } from './types/errors';
 import { extractTracingHeaders } from './api/client';
@@ -19,7 +19,7 @@ function App() {
 
   // Mutation for creating orders
   const createOrderMutation = useMutation({
-    mutationFn: mockCreateOrder,
+    mutationFn: (request: CreateOrderRequest) => ordersApi.createOrder(request),
     onSuccess: (data: any) => {
       const tracingHeaders = extractTracingHeaders(data);
       setSuccessResponse({

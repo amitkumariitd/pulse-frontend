@@ -74,3 +74,48 @@ export function extractTimestamp(id: string): number | null {
   return timestamp;
 }
 
+/**
+ * Generate a source string
+ * Format: SERVICE:METHOD/path
+ * Example: PULSE-WEB:POST/api/orders
+ *
+ * @param service Service name (will be uppercased)
+ * @param method HTTP method (will be uppercased)
+ * @param path Request path
+ * @returns Source string in standard format
+ */
+export function generateSource(service: string, method: string, path: string): string {
+  return `${service.toUpperCase()}:${method.toUpperCase()}${path}`;
+}
+
+/**
+ * Build span_source by appending current service to parent's span_source
+ *
+ * @param parentSpanSource Parent's span_source (from X-Span-Source header)
+ * @param currentSource Current service's request_source
+ * @returns New span_source showing the call chain
+ */
+export function buildSpanSource(parentSpanSource: string | undefined, currentSource: string): string {
+  if (!parentSpanSource) {
+    return currentSource;
+  }
+  return `${parentSpanSource}->${currentSource}`;
+}
+
+/**
+ * Parse a source string into its components
+ *
+ * @param source Source string (e.g., "GAPI:POST/api/orders")
+ * @returns Object with service, method, and path, or null if invalid
+ */
+export function parseSource(source: string): { service: string; method: string; path: string } | null {
+  const match = source.match(/^([^:]+):([A-Z]+)(.+)$/);
+  if (!match) return null;
+
+  return {
+    service: match[1],
+    method: match[2],
+    path: match[3],
+  };
+}
+
