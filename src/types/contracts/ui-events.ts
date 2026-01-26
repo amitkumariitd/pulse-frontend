@@ -1,37 +1,39 @@
 /**
- * Analytics Contracts
+ * UI Events Contracts
  *
- * TypeScript implementation of the analytics standard.
+ * TypeScript implementation of the UI events standard.
  *
- * @see contracts/standards/analytics/README.md - Analytics standard
+ * @see contracts/standards/ui-events/README.md - UI events standard
  * @see contracts/standards/tracing/README.md - Tracing standard
- * @see src/services/analytics/README.md - Implementation guide
+ * @see src/services/ui-events/README.md - Implementation guide
  *
  * ## Overview
  *
- * Provider-agnostic interface for analytics tracking.
- * All analytics providers MUST implement IAnalyticsService.
+ * Provider-agnostic interface for tracking UI events and user interactions.
+ * All UI event providers MUST implement IUIEventService.
+ *
+ * **Note:** This is for technical UI event tracking, not product/business analytics.
  *
  * ## Integration with Tracing
  *
- * All analytics events automatically include tracing context:
- * - trace_id: Links analytics events to API calls
+ * All UI events automatically include tracing context:
+ * - trace_id: Links UI events to API calls
  * - request_id: Links to specific requests
  * - session_id: Groups events by user session
  *
  * This allows correlation between:
- * - User actions (analytics)
+ * - User interactions (UI events)
  * - API calls (tracing)
  * - Backend logs (tracing)
  * - Database records (tracing)
  */
 
 /**
- * Analytics event
- * 
- * Represents a single user action or system event to be tracked.
+ * UI Event
+ *
+ * Represents a single user interaction or UI event to be tracked.
  */
-export interface AnalyticsEvent {
+export interface UIEvent {
   /** Event name (e.g., 'order_placed', 'button_clicked') */
   event: string;
   /** Event properties/metadata */
@@ -57,13 +59,15 @@ export interface UserProperties {
 }
 
 /**
- * Analytics service interface
- * 
- * All analytics providers must implement this interface.
- * This allows easy swapping between different analytics services
+ * UI Event Service Interface
+ *
+ * All UI event providers must implement this interface.
+ * This allows easy swapping between different providers
  * (Google Analytics, PostHog, Mixpanel, custom backend, etc.)
+ *
+ * **Note:** This is for technical UI event tracking, not product/business analytics.
  */
-export interface IAnalyticsService {
+export interface IUIEventService {
   /**
    * Track an event
    * @param event - Event name

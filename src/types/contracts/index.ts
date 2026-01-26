@@ -18,12 +18,15 @@ export type {
 
 export { TRACING_HEADER_NAMES } from './tracing';
 
-// Analytics contracts
+// UI Events contracts
 export type {
-  AnalyticsEvent,
+  UIEvent,
   UserProperties,
-  IAnalyticsService,
-} from './analytics';
+  IUIEventService,
+} from './ui-events';
+
+// Legacy exports for backward compatibility
+export type { UIEvent as AnalyticsEvent, IUIEventService as IAnalyticsService } from './ui-events';
 
 // User action contracts
 export type {

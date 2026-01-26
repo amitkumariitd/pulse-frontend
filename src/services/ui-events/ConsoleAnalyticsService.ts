@@ -1,24 +1,24 @@
 /**
- * Console Analytics Service (Dummy Implementation)
+ * Console UI Event Service (Development Implementation)
  *
- * Logs analytics events to the browser console.
+ * Logs UI events to the browser console.
  * Perfect for development and testing.
  *
- * Replace with real analytics service in production:
+ * Replace with real service in production:
  * - GoogleAnalyticsService
  * - MixpanelService
  * - PostHogService
  * - SegmentService
- * - Custom backend analytics
+ * - Custom backend
  *
- * @see src/types/contracts/analytics.ts - Analytics contracts
- * @see src/services/analytics/README.md - Analytics documentation
+ * @see src/types/contracts/ui-events.ts - UI events contracts
+ * @see src/services/ui-events/README.md - UI events documentation
  */
 
-import type { IAnalyticsService, UserProperties } from '../../types/contracts';
+import type { IUIEventService, UserProperties } from '../../types/contracts';
 import { tracingContext } from '../../utils/tracingContext';
 
-export class ConsoleAnalyticsService implements IAnalyticsService {
+export class ConsoleUIEventService implements IUIEventService {
   private userId: string | null = null;
   private sessionId: string;
 
