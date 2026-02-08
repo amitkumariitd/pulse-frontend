@@ -3,7 +3,7 @@
  * and contracts/schemas/common.yaml
  */
 
-import { OrderSide } from './enums';
+import { OrderSide, OrderQueueStatus, OrderSliceStage } from './enums';
 
 /**
  * Split configuration for order splitting
@@ -52,5 +52,89 @@ export interface CreateOrderResponse {
  */
 export interface HealthResponse {
   status: string;
+}
+
+/**
+ * Order slice (sub-order) details
+ * Represents a single slice of a split order
+ */
+export interface OrderSlice {
+  /** Unique identifier for the slice */
+  slice_id: string;
+  /** Slice number (1-indexed) */
+  slice_number: number;
+  /** Quantity for this slice */
+  quantity: number;
+  /** Scheduled execution time */
+  scheduled_time: string;
+  /** Actual execution time (if executed) */
+  execution_time?: string;
+  /** Current stage of the slice */
+  stage: OrderSliceStage;
+  /** Execution price (if executed) */
+  price?: number;
+  /** Broker order ID (if placed) */
+  broker_order_id?: string;
+}
+
+/**
+ * Full order details with slices
+ * Used for displaying order information in the UI
+ */
+export interface Order {
+  /** Unique identifier for the order */
+  order_id: string;
+  /** Client-provided unique key */
+  order_unique_key: string;
+  /** Trading symbol */
+  instrument: string;
+  /** Order side */
+  side: OrderSide;
+  /** Total quantity */
+  total_quantity: number;
+  /** Current status */
+  status: OrderQueueStatus;
+  /** Split configuration */
+  split_config: SplitConfig;
+  /** Order creation time */
+  created_at: string;
+  /** Order update time */
+  updated_at?: string;
+  /** Order slices (sub-orders) */
+  slices?: OrderSlice[];
+}
+
+/**
+ * List orders response
+ */
+export interface ListOrdersResponse {
+  orders: Order[];
+  total: number;
+}
+
+/**
+ * Profit & Loss entry
+ */
+export interface PnLEntry {
+  /** Order ID */
+  order_id: string;
+  /** Instrument */
+  instrument: string;
+  /** Order side */
+  side: OrderSide;
+  /** Total quantity */
+  quantity: number;
+  /** Average execution price */
+  avg_price: number;
+  /** Current market price */
+  current_price: number;
+  /** Realized P&L */
+  realized_pnl: number;
+  /** Unrealized P&L */
+  unrealized_pnl: number;
+  /** Total P&L */
+  total_pnl: number;
+  /** P&L percentage */
+  pnl_percentage: number;
 }
 

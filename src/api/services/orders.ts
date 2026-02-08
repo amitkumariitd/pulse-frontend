@@ -5,9 +5,11 @@
  */
 
 import { BaseApiService } from '../base';
-import type { CreateOrderRequest, CreateOrderResponse } from '../../types/api';
+import type { CreateOrderRequest, CreateOrderResponse, Order, ListOrdersResponse, PnLEntry } from '../../types/api';
 import { mockCreateOrder } from '../mock/orders';
+import { mockActiveOrders, mockHistoricalOrders, mockPnLData } from '../mock/orderData';
 import { config } from '../../config/env';
+import { OrderQueueStatus } from '../../types/enums';
 
 /**
  * Orders API service
@@ -41,43 +43,102 @@ export class OrdersApiService extends BaseApiService {
   /**
    * Get order by ID
    * GET /api/orders/{order_id}
-   * 
+   *
    * @param orderId - The order ID
    * @returns Promise with order details
    */
-  async getOrder(orderId: string): Promise<any> {
+  async getOrder(orderId: string): Promise<Order> {
     if (this.useMock) {
-      throw new Error('Mock API: getOrder not implemented');
+      const allOrders = [...mockActiveOrders, ...mockHistoricalOrders];
+      const order = allOrders.find(o => o.order_id === orderId);
+      if (!order) {
+        throw new Error(`Order not found: ${orderId}`);
+      }
+      return Promise.resolve(order);
     }
 
     return this.get(`/api/orders/${orderId}`);
   }
 
   /**
-   * List orders
-   * GET /api/orders
-   * 
-   * @param params - Query parameters for filtering
-   * @returns Promise with list of orders
+   * List active orders
+   * GET /api/orders?status=active
+   *
+   * @returns Promise with list of active orders
    */
-  async listOrders(params?: Record<string, any>): Promise<any> {
+  async listActiveOrders(): Promise<ListOrdersResponse> {
     if (this.useMock) {
-      throw new Error('Mock API: listOrders not implemented');
+      return Promise.resolve({
+        orders: mockActiveOrders,
+        total: mockActiveOrders.length,
+      });
     }
 
-    return this.get('/api/orders', { params });
+    return this.get('/api/orders', {
+      params: {
+        status: [OrderQueueStatus.PENDING, OrderQueueStatus.IN_PROGRESS].join(',')
+      }
+    });
+  }
+
+  /**
+   * List historical orders
+   * GET /api/orders?status=done
+   *
+   * @returns Promise with list of historical orders
+   */
+  async listHistoricalOrders(): Promise<ListOrdersResponse> {
+    if (this.useMock) {
+      return Promise.resolve({
+        orders: mockHistoricalOrders,
+        total: mockHistoricalOrders.length,
+      });
+    }
+
+    return this.get('/api/orders', {
+      params: {
+        status: OrderQueueStatus.DONE
+      }
+    });
+  }
+
+  /**
+   * Get P&L data
+   * GET /api/pnl
+   *
+   * @returns Promise with P&L entries
+   */
+  async getPnL(): Promise<PnLEntry[]> {
+    if (this.useMock) {
+      return Promise.resolve(mockPnLData);
+    }
+
+    return this.get('/api/pnl');
   }
 
   /**
    * Cancel an order
    * DELETE /api/orders/{order_id}
-   * 
+   *
    * @param orderId - The order ID to cancel
    * @returns Promise with cancellation response
    */
-  async cancelOrder(orderId: string): Promise<any> {
+  async cancelOrder(orderId: string): Promise<{ success: boolean; message: string }> {
     if (this.useMock) {
-      throw new Error('Mock API: cancelOrder not implemented');
+      // Simulate cancellation
+      const order = mockActiveOrders.find(o => o.order_id === orderId);
+      if (!order) {
+        throw new Error(`Order not found: ${orderId}`);
+      }
+      if (order.status === OrderQueueStatus.DONE) {
+        throw new Error('Cannot cancel completed order');
+      }
+
+      // In real implementation, this would update the order status
+      return Promise.resolve({
+        success: true,
+        message: `Order ${orderId} cancelled successfully`,
+      });
     }
 
     return this.delete(`/api/orders/${orderId}`);

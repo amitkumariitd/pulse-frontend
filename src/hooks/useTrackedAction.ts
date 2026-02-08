@@ -21,7 +21,7 @@
  */
 
 import { useCallback } from 'react';
-import { analytics } from '../services/analytics';
+import { analytics } from '../services/ui-events';
 import type { TrackingMetadata } from '../types/contracts';
 
 /**
