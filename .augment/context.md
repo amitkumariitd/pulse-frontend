@@ -14,7 +14,7 @@ This is the frontend application for the Pulse trading platform, a sophisticated
 ## Project Structure
 ```
 pulse-frontend/
-├── contracts/              # Git submodule - API contracts (READ-ONLY)
+├── [pulse-contracts repo]  # Separate working directory - API contracts (separate repo)
 │   ├── service-groups/     # Service API definitions
 │   ├── schemas/            # Shared schemas and types
 │   ├── standards/          # Implementation standards
@@ -36,14 +36,14 @@ pulse-frontend/
 
 ## Key Directories
 
-### `contracts/` (Git Submodule)
-- **DO NOT EDIT** - This is a shared git submodule
+### `pulse-contracts` (Separate Working Directory)
+- **DO NOT EDIT from pulse-frontend** - This is a separate repository
 - Contains all API contracts, schemas, standards, and product documentation
 - Source of truth for all API endpoints, request/response formats, and error codes
-- **Frontend Contract**: `contracts/service-groups/pulse-frontend/services/pulse-web/contract.md`
-- **Backend API**: `contracts/service-groups/pulse-backend/services/gapi-api/api.md`
-- **Standards**: `contracts/standards/` (tracing, logging, testing, config, context)
-- Update with: `cd contracts && git pull origin main`
+- **Frontend Contract**: `service-groups/pulse-frontend/services/pulse-web/contract.md`
+- **Backend API**: `service-groups/pulse-backend/services/gapi-api/api.md`
+- **Standards**: `standards/` (tracing, logging, testing, config, context)
+- Claude Code supports multiple working directories - pulse-contracts is available alongside pulse-frontend
 
 ### `src/api/`
 - API client implementations
@@ -94,12 +94,12 @@ interface SplitConfig {
 ## Development Approach
 
 ### 1. Contract-First Development
-- **Always check contracts before coding**
-- Frontend contract: `contracts/service-groups/pulse-frontend/services/pulse-web/contract.md`
-- Backend API contract: `contracts/service-groups/pulse-backend/services/gapi-api/api.md`
+- **Always check contracts before coding** (in pulse-contracts repo)
+- Frontend contract: `service-groups/pulse-frontend/services/pulse-web/contract.md`
+- Backend API contract: `service-groups/pulse-backend/services/gapi-api/api.md`
 - Never invent API endpoints or fields
 - Match request/response types exactly
-- Follow all standards from `contracts/standards/`
+- Follow all standards from `standards/` directory
 
 ### 2. Mock-First UI Development
 - Build UI with mock APIs first (`src/api/mock/*`)
@@ -206,18 +206,15 @@ npm run preview      # Preview production build
 # Code Quality
 npm run lint         # Run ESLint
 npm run type-check   # TypeScript type checking (if configured)
-
-# Contracts
-cd contracts && git pull origin main  # Update contracts
 ```
 
 ## Important Notes
 
 ### Contract Updates
-- Contracts are in a git submodule
-- Pull latest contracts regularly
+- Contracts are in a separate pulse-contracts repository
+- Claude Code has access to pulse-contracts as a working directory
 - If contracts change, update types and API calls accordingly
-- Never modify contracts from frontend repo
+- Never modify contracts from frontend repo - only from pulse-contracts
 
 ### API Versioning
 - Currently using v1 APIs
@@ -242,5 +239,5 @@ cd contracts && git pull origin main  # Update contracts
 - **Supported Exchanges**: NSE, BSE
 - **Broker Integration**: Zerodha
 
-See `contracts/product/overview.md` for complete product vision.
+See pulse-contracts repo (`product/overview.md`) for complete product vision.
 

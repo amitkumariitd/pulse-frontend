@@ -3,20 +3,20 @@
 ## Contract-First Development
 
 ### API Contracts (CRITICAL)
-1. **ALL APIs MUST be defined in `contracts/` before implementation**
+1. **ALL APIs MUST be defined in pulse-contracts repo (separate working directory) before implementation**
 2. **DO NOT invent endpoints, fields, or error formats**
-3. **Reference `contracts/service-groups/pulse-backend/services/gapi-api/` for all API endpoints**
-4. **Use shared schemas from `contracts/schemas/common.yaml` and `contracts/schemas/common.md`**
+3. **Reference `service-groups/pulse-backend/services/gapi-api/` for all API endpoints**
+4. **Use shared schemas from `schemas/common.yaml` and `schemas/common.md`**
 5. **OpenAPI spec (`openapi.yaml`) is the source of truth - markdown is for readability**
 
-### Contract References
-- **Frontend Contract**: `contracts/service-groups/pulse-frontend/services/pulse-web/contract.md`
-- **GAPI API (Backend)**: `contracts/service-groups/pulse-backend/services/gapi-api/api.md`
-- **Pulse API (Backend)**: `contracts/service-groups/pulse-backend/services/pulse-api/api.md`
-- **Common Schemas**: `contracts/schemas/common.md` and `contracts/schemas/common.yaml`
+### Contract References (in pulse-contracts repo)
+- **Frontend Contract**: `service-groups/pulse-frontend/services/pulse-web/contract.md`
+- **GAPI API (Backend)**: `service-groups/pulse-backend/services/gapi-api/api.md`
+- **Pulse API (Backend)**: `service-groups/pulse-backend/services/pulse-api/api.md`
+- **Common Schemas**: `schemas/common.md` and `schemas/common.yaml`
 
 ### Error Handling
-All API errors follow this structure (from `contracts/schemas/common.md`):
+All API errors follow this structure (from pulse-contracts repo `schemas/common.md`):
 ```json
 {
   "error": {
@@ -42,7 +42,7 @@ All API errors follow this structure (from `contracts/schemas/common.md`):
 
 ## Standards Compliance (MANDATORY)
 
-### Tracing (`contracts/standards/tracing/`)
+### Tracing (pulse-contracts repo `standards/tracing/`)
 **Request Headers:**
 - `X-Request-Id: <request_id>` - Auto-generated if not provided
 - `X-Trace-Id: <trace_id>` - Auto-generated if not provided
@@ -60,38 +60,38 @@ All API errors follow this structure (from `contracts/schemas/common.md`):
 - Include tracing context in all logs
 - Never include tracing info in error response body (headers only)
 
-### Logging (`contracts/standards/logging/`)
+### Logging (pulse-contracts repo `standards/logging/`)
 - Use structured logging for client-side errors
 - Include tracing information in all logs
 - Log API errors with request/response details
 - Use consistent log levels: ERROR, WARN, INFO, DEBUG
 
-### Testing (`contracts/standards/testing/`)
+### Testing (pulse-contracts repo `standards/testing/`)
 - Unit tests for components
 - Integration tests for API client
 - Mock API responses using contract examples
 - Validate request/response types match contracts
 - Test error handling for all contract error codes
 
-### Configuration (`contracts/standards/config/`)
+### Configuration (pulse-contracts repo `standards/config/`)
 - Environment-based configuration
 - API base URL configurable via environment variables
 - Separate dev/staging/production configs
 - Never hardcode environment-specific values
 
-### Context Propagation (`contracts/standards/context/`)
+### Context Propagation (pulse-contracts repo `standards/context/`)
 - Maintain request context across API calls
 - Propagate tracing headers consistently
 - Include context in error reporting
 
-### Analytics (`contracts/standards/analytics/`)
+### Analytics (pulse-contracts repo `standards/analytics/`)
 - Use provider-agnostic `IAnalyticsService` interface
 - All events MUST include tracing context (`trace_id`, `request_id`, `session_id`)
 - Track user behavior: `order_placed`, `button_click`, `form_submit`, etc.
 - Correlate analytics events with API calls via `trace_id`
 - Implementation: `src/services/analytics/`
 
-### User Actions (`contracts/standards/user-actions/`)
+### User Actions (pulse-contracts repo `standards/user-actions/`)
 - Pass UI action context to backend via HTTP headers
 - Headers: `X-User-Action`, `X-User-Component`, `X-User-Page`, `X-User-Metadata`
 - Standard actions: `place_order`, `retry_order`, `cancel_order`, etc.
@@ -137,7 +137,7 @@ Build a trading platform for sophisticated order execution strategies:
 - **Exchanges**: NSE and BSE support
 - **Broker**: Zerodha integration
 
-See `contracts/product/overview.md` for full product context.
+See pulse-contracts repo (`product/overview.md`) for full product context.
 
 ## Development Workflow
 
@@ -156,20 +156,20 @@ After implementation, verify with:
 
 ## References
 
-### Contracts (Git Submodule)
-- **Frontend Contract**: `contracts/service-groups/pulse-frontend/services/pulse-web/contract.md`
-- **Backend API**: `contracts/service-groups/pulse-backend/services/gapi-api/api.md`
-- **Common Schemas**: `contracts/schemas/common.md` and `contracts/schemas/common.yaml`
-- **Product Overview**: `contracts/product/overview.md`
+### Contracts (pulse-contracts repo - separate working directory)
+- **Frontend Contract**: `service-groups/pulse-frontend/services/pulse-web/contract.md`
+- **Backend API**: `service-groups/pulse-backend/services/gapi-api/api.md`
+- **Common Schemas**: `schemas/common.md` and `schemas/common.yaml`
+- **Product Overview**: `product/overview.md`
 
-### Standards
-- **Tracing**: `contracts/standards/tracing/README.md`
-- **Analytics**: `contracts/standards/analytics/README.md`
-- **User Actions**: `contracts/standards/user-actions/README.md`
-- **Logging**: `contracts/standards/logging/README.md`
-- **Testing**: `contracts/standards/testing/README.md`
-- **Configuration**: `contracts/standards/config/README.md`
-- **Context**: `contracts/standards/context/README.md`
+### Standards (pulse-contracts repo)
+- **Tracing**: `standards/tracing/README.md`
+- **Analytics**: `standards/analytics/README.md`
+- **User Actions**: `standards/user-actions/README.md`
+- **Logging**: `standards/logging/README.md`
+- **Testing**: `standards/testing/README.md`
+- **Configuration**: `standards/config/README.md`
+- **Context**: `standards/context/README.md`
 
 ### Frontend Implementation
 - **TypeScript Types**: `src/types/contracts/` - TypeScript implementation of standards
